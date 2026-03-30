@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kairo AI - Smart Contract Security Intelligence</title>
+  <meta name="description" content="AI-powered smart contract security platform with ML-driven vulnerability detection, continuous monitoring, and professional audit reports.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0a0b0f;
+      --bg-secondary: #12131a;
+      --bg-card: #181924;
+      --bg-card-hover: #1e1f2e;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --accent-glow: rgba(108, 92, 231, 0.3);
+      --green: #00e676;
+      --green-dim: rgba(0, 230, 118, 0.15);
+      --cyan: #00d2ff;
+      --cyan-dim: rgba(0, 210, 255, 0.15);
+      --orange: #ff9100;
+      --orange-dim: rgba(255, 145, 0, 0.15);
+      --text-primary: #f0f0f5;
+      --text-secondary: #9a9ab0;
+      --text-muted: #6b6b80;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-accent: rgba(108, 92, 231, 0.3);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Background grid effect */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(108, 92, 231, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108, 92, 231, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 11, 15, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: #7c6cf0;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 160px 0 100px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent-light);
+      margin-bottom: 24px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, var(--accent-light), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: #7c6cf0;
+      box-shadow: 0 6px 30px rgba(108, 92, 231, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-accent);
+    }
+
+    /* ── Stats Bar ── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 100px;
+    }
+
+    .stat {
+      background: var(--bg-card);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-light), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Sections ── */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-light);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    /* ── Features Grid ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+    }
+
+    .feature-icon.purple { background: rgba(108, 92, 231, 0.15); }
+    .feature-icon.green { background: var(--green-dim); }
+    .feature-icon.cyan { background: var(--cyan-dim); }
+    .feature-icon.orange { background: var(--orange-dim); }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ── How It Works ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      opacity: 0.3;
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-num {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-light);
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ── Case Study ── */
+    .case-study {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-top: 48px;
+    }
+
+    .case-study-content h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .case-study-content p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .case-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .metric {
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .metric-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .metric-value.green { color: var(--green); }
+    .metric-value.cyan { color: var(--cyan); }
+    .metric-value.orange { color: var(--orange); }
+    .metric-value.purple { color: var(--accent-light); }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ── Code Preview ── */
+    .code-block {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .code-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .code-dot.red { background: #ff5f57; }
+    .code-dot.yellow { background: #febc2e; }
+    .code-dot.green { background: #28c840; }
+
+    .code-title {
+      margin-left: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .code-body {
+      padding: 24px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.85rem;
+      line-height: 1.8;
+      overflow-x: auto;
+    }
+
+    .code-body .comment { color: #6b6b80; }
+    .code-body .keyword { color: var(--accent-light); }
+    .code-body .string { color: var(--green); }
+    .code-body .func { color: var(--cyan); }
+    .code-body .number { color: var(--orange); }
+
+    /* ── CTA Section ── */
+    .cta-section {
+      text-align: center;
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .cta-section p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 36px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-secondary);
+    }
+
+    .footer-copy {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .features-grid,
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .steps::before { display: none; }
+
+      .case-study {
+        grid-template-columns: 1fr;
+        padding: 32px;
+      }
+
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .stats-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .case-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">
+        <div class="logo-icon">K</div>
+        Kairo AI
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#start" class="nav-cta">Get Started</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        AI-Powered Smart Contract Security
+      </div>
+      <h1>
+        Audit-Grade Security,<br>
+        <span class="gradient">Always On.</span>
+      </h1>
+      <p class="hero-sub">
+        Kairo embeds continuous, ML-driven vulnerability detection directly into your
+        CI/CD pipeline. Not one-off audits &mdash; always-on protection trained on
+        thousands of real exploits.
+      </p>
+      <div class="hero-actions">
+        <a href="#start" class="btn btn-primary">Start Free Audit &rarr;</a>
+        <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="container">
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-value">3&times;</div>
+        <div class="stat-label">Stronger Detection vs OSS</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">90%</div>
+        <div class="stat-label">Auto-Gen Test Coverage</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">63%</div>
+        <div class="stat-label">Faster Remediation</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">24/7</div>
+        <div class="stat-label">Continuous Monitoring</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-label">Capabilities</div>
+      <h2 class="section-title">Everything You Need to Ship Secure Contracts</h2>
+      <p class="section-sub">
+        From writing to deploying, Kairo covers the full smart contract security
+        lifecycle with AI that understands exploit patterns.
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon purple">&#x1f916;</div>
+          <h3>AI Security Agent</h3>
+          <p>
+            An AI agent that writes smart contracts, fixes vulnerabilities, and
+            implements features &mdash; all from natural language prompts.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon green">&#x1f50d;</div>
+          <h3>Exploit-Trained Detection</h3>
+          <p>
+            Models trained on thousands of real-world exploits deliver up to 3&times;
+            stronger detection than open-source tools with deeper coverage.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon cyan">&#x1f504;</div>
+          <h3>CI/CD Integration</h3>
+          <p>
+            Continuous, audit-grade security embedded directly into your pipeline.
+            Every push is scanned &mdash; no manual audits required.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon orange">&#x1f4ca;</div>
+          <h3>Professional Audit Reports</h3>
+          <p>
+            Detailed security reports with risk scores, attack simulations, and
+            export-ready PDF audits for stakeholders and compliance.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon purple">&#x26a1;</div>
+          <h3>Auto-Generated Tests</h3>
+          <p>
+            Speed up unit testing by auto-generating up to 90% line and branch
+            coverage in seconds. Expose coverage gaps with mutation testing.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon green">&#x1f6e1;</div>
+          <h3>Real-Time Monitoring</h3>
+          <p>
+            24/7 vulnerability detection that watches deployed contracts and alerts
+            you to emerging threats before they become exploits.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-label">Workflow</div>
+      <h2 class="section-title">Three Steps to Always-On Security</h2>
+      <p class="section-sub">
+        Get from code to confidence in minutes, not weeks.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Connect Your Repo</h3>
+          <p>Link your GitHub, GitLab, or Bitbucket repository. Kairo integrates into your existing CI/CD pipeline with a single config.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Scan &amp; Analyze</h3>
+          <p>Every commit triggers an AI-powered audit. Exploit-trained models analyze your contracts for vulnerabilities, logic errors, and gas optimizations.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Fix &amp; Ship</h3>
+          <p>Get actionable remediation suggestions with one-click fixes. Export professional PDF reports and deploy with confidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code Preview + Case Study -->
+  <section class="section" id="results">
+    <div class="container">
+      <div class="section-label">In Action</div>
+      <h2 class="section-title">See the Difference</h2>
+      <p class="section-sub">
+        Real results from teams that switched to continuous AI-powered auditing.
+      </p>
+
+      <div class="case-study">
+        <div class="case-study-content">
+          <div class="badge" style="margin-bottom: 16px;">Case Study</div>
+          <h3>Liquid Agent cut remediation time by 63%</h3>
+          <p>
+            By integrating Kairo into their CI/CD pipeline, Liquid Agent caught
+            2.1&times; more critical issues before merge and dramatically reduced
+            the time from detection to fix.
+          </p>
+          <div class="case-metrics">
+            <div class="metric">
+              <div class="metric-value green">63%</div>
+              <div class="metric-label">Faster Remediation</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value cyan">2.1&times;</div>
+              <div class="metric-label">More Critical Issues Caught</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value orange">90%</div>
+              <div class="metric-label">Test Coverage Generated</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value purple">0</div>
+              <div class="metric-label">Post-Deploy Exploits</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-dot red"></span>
+            <span class="code-dot yellow"></span>
+            <span class="code-dot green"></span>
+            <span class="code-title">kairo.config.yml</span>
+          </div>
+          <div class="code-body">
+<span class="comment"># Kairo CI/CD Integration</span>
+<span class="keyword">version</span>: <span class="string">"2.0"</span>
+
+<span class="keyword">scan</span>:
+  <span class="keyword">trigger</span>: <span class="string">"on_push"</span>
+  <span class="keyword">severity</span>: <span class="string">"critical,high,medium"</span>
+  <span class="keyword">auto_fix</span>: <span class="number">true</span>
+
+<span class="keyword">audit</span>:
+  <span class="keyword">report_format</span>: <span class="string">"pdf"</span>
+  <span class="keyword">risk_scoring</span>: <span class="number">true</span>
+  <span class="keyword">attack_simulation</span>: <span class="number">true</span>
+
+<span class="keyword">testing</span>:
+  <span class="keyword">auto_generate</span>: <span class="number">true</span>
+  <span class="keyword">target_coverage</span>: <span class="number">90</span>
+  <span class="keyword">mutation_testing</span>: <span class="number">true</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="start">
+    <div class="container">
+      <h2>Ready to Secure Your Contracts?</h2>
+      <p>
+        Start with a free audit. No credit card required. Get your security
+        score in under 60 seconds.
+      </p>
+      <div class="hero-actions">
+        <a href="https://www.kairoaisec.com" class="btn btn-primary">Start Free Audit &rarr;</a>
+        <a href="mailto:contact@kairoaisec.com" class="btn btn-secondary">Contact Sales</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <span class="footer-copy">&copy; 2026 Kairo AI. All rights reserved.</span>
+        <ul class="footer-links">
+          <li><a href="https://www.kairoaisec.com">Website</a></li>
+          <li><a href="https://www.kairoaisec.com/terms">Terms</a></li>
+          <li><a href="mailto:contact@kairoaisec.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
